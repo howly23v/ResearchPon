@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-label="ResearchPon">
+  <rect width="1280" height="420" fill="#0d0d0d"/>
+  <polygon points="0,0 220,0 160,420 0,420" fill="#d92323"/>
+  <polygon points="1280,0 1280,420 980,420 1080,0" fill="#d92323"/>
+  <text x="640" y="175" text-anchor="middle" fill="#f5f5f5" font-family="Impact, Arial Black, sans-serif" font-size="88" letter-spacing="10">RESEARCHPON</text>
+  <text x="640" y="230" text-anchor="middle" fill="#ffdd00" font-family="Arial, sans-serif" font-size="22" letter-spacing="8">GLOBAL RESEARCH TERMINAL</text>
+  <text x="640" y="290" text-anchor="middle" fill="#e0e0e0" font-family="Arial, sans-serif" font-size="18">Persona 5 × Hologram × JARVIS</text>
+  <text x="640" y="330" text-anchor="middle" fill="#888" font-family="Arial, sans-serif" font-size="15">JA · EN · 中文 · 한국어</text>
+</svg>

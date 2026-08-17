@@ -44,7 +44,7 @@
       <div class="logo-icon">RP</div>
       <div class="logo-text">
         <h1>GLOBAL RESEARCH TERMINAL</h1>
-        <div class="subtitle">世界最新研究ニュース // Daily Academic Intelligence</div>
+        <div class="subtitle" data-i18n="subtitle">世界最新研究ニュース // Daily Academic Intelligence</div>
       </div>
     </div>
     <div class="header-hud">
@@ -58,64 +58,70 @@
       </svg>
     </div>
     <div class="header-info">
+      <div class="lang-switch" role="navigation" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ja">JA</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh">中</button>
+        <button type="button" class="lang-btn" data-lang="ko">한</button>
+      </div>
       <div class="date" id="current-date"></div>
       <div class="update-status">
         <div class="pulse-dot"></div>
-        <span id="last-update">最終更新: 読み込み中...</span>
+        <span id="last-update" data-i18n="lastUpdateLoading">最終更新: 読み込み中...</span>
       </div>
     </div>
   </div>
 
   <div class="nav-tabs">
     <button class="nav-tab nav-tab-all active" data-country="all" onclick="filterCountry('all')">
-      <span class="flag">🌐</span>ALL
+      <span class="flag">🌐</span><span data-i18n="navAll">すべて</span>
     </button>
     <button class="nav-tab" data-country="US" onclick="filterCountry('US')">
-      <span class="flag">🇺🇸</span>アメリカ
+      <span class="flag">🇺🇸</span><span data-i18n="navUS">アメリカ</span>
     </button>
     <button class="nav-tab" data-country="CN" onclick="filterCountry('CN')">
-      <span class="flag">🇨🇳</span>中国
+      <span class="flag">🇨🇳</span><span data-i18n="navCN">中国</span>
     </button>
     <button class="nav-tab" data-country="JP" onclick="filterCountry('JP')">
-      <span class="flag">🇯🇵</span>日本
+      <span class="flag">🇯🇵</span><span data-i18n="navJP">日本</span>
     </button>
     <button class="nav-tab" data-country="KR" onclick="filterCountry('KR')">
-      <span class="flag">🇰🇷</span>韓国
+      <span class="flag">🇰🇷</span><span data-i18n="navKR">韓国</span>
     </button>
     <button class="nav-tab" data-country="RU" onclick="filterCountry('RU')">
-      <span class="flag">🇷🇺</span>ロシア
+      <span class="flag">🇷🇺</span><span data-i18n="navRU">ロシア</span>
     </button>
   </div>
 
   <div class="category-filter">
-    <button class="cat-btn active" onclick="filterCategory('all')">ALL</button>
-    <button class="cat-btn" onclick="filterCategory('ai')">🤖 AI・ML</button>
-    <button class="cat-btn" onclick="filterCategory('nlp')">💬 NLP</button>
-    <button class="cat-btn" onclick="filterCategory('cv')">👁 Vision</button>
-    <button class="cat-btn" onclick="filterCategory('physics')">⚛️ 物理</button>
-    <button class="cat-btn" onclick="filterCategory('bio')">🧬 生命科学</button>
-    <button class="cat-btn" onclick="filterCategory('quantum')">🔮 量子</button>
-    <button class="cat-btn" onclick="filterCategory('materials')">🔬 材料科学</button>
-    <button class="cat-btn" onclick="filterCategory('energy')">⚡ エネルギー</button>
+    <button class="cat-btn active" onclick="filterCategory('all')" data-i18n="catAll">すべて</button>
+    <button class="cat-btn" onclick="filterCategory('ai')" data-i18n="catAi">🤖 AI・ML</button>
+    <button class="cat-btn" onclick="filterCategory('nlp')" data-i18n="catNlp">💬 言語</button>
+    <button class="cat-btn" onclick="filterCategory('cv')" data-i18n="catCv">👁 ビジョン</button>
+    <button class="cat-btn" onclick="filterCategory('physics')" data-i18n="catPhysics">⚛️ 物理</button>
+    <button class="cat-btn" onclick="filterCategory('bio')" data-i18n="catBio">🧬 生命科学</button>
+    <button class="cat-btn" onclick="filterCategory('quantum')" data-i18n="catQuantum">🔮 量子</button>
+    <button class="cat-btn" onclick="filterCategory('materials')" data-i18n="catMaterials">🔬 材料科学</button>
+    <button class="cat-btn" onclick="filterCategory('energy')" data-i18n="catEnergy">⚡ エネルギー</button>
   </div>
 </header>
 
 <div class="stats-bar">
   <div class="stat-item">
     <div class="stat-number" id="total-papers">0</div>
-    <div class="stat-label">総論文数<br>Total Papers</div>
+    <div class="stat-label" data-i18n="statPapers">総論文数</div>
   </div>
   <div class="stat-item">
     <div class="stat-number" id="total-countries">5</div>
-    <div class="stat-label">対象国<br>Countries</div>
+    <div class="stat-label" data-i18n="statCountries">対象国</div>
   </div>
   <div class="stat-item">
     <div class="stat-number" id="total-institutions">25</div>
-    <div class="stat-label">研究機関<br>Institutions</div>
+    <div class="stat-label" data-i18n="statInstitutions">研究機関</div>
   </div>
   <div class="stat-item">
     <div class="stat-number" id="today-new">0</div>
-    <div class="stat-label">本日更新<br>New Today</div>
+    <div class="stat-label" data-i18n="statToday">表示中</div>
   </div>
 </div>
 
@@ -123,7 +129,7 @@
 
 <div class="main-content">
   <div class="sidebar-trends">
-    <div class="section-title">TRENDING KEYWORDS // トレンドキーワード</div>
+    <div class="section-title" data-i18n="trending">TRENDING KEYWORDS // トレンドキーワード</div>
     <div id="trending-keywords"></div>
   </div>
 </div>
@@ -131,17 +137,17 @@
 <footer>
   <div class="footer-brand">RESEARCHPON</div>
   <div class="footer-text">
-    世界5カ国25研究機関の最新論文を毎日配信<br>
-    Persona 5 × Holographic HUD × JARVIS<br>
+    <span data-i18n="footerLine1">世界5カ国25研究機関の最新論文を、未来のターミナルで。</span><br>
+    <span data-i18n="footerLine2">Persona 5 × Holographic HUD × JARVIS</span><br>
     © 2026 ResearchPon // TAKE YOUR TIME.
   </div>
 </footer>
 
-<button class="refresh-btn" onclick="refreshData()" title="データを更新">
+<button class="refresh-btn" onclick="refreshData()" data-i18n-title="refreshTitle" title="データを更新">
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
 </button>
 
-<button class="share-btn" onclick="shareApp()" title="アプリを共有">
+<button class="share-btn" onclick="shareApp()" data-i18n-title="shareTitle" title="アプリを共有">
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
 </button>
 
@@ -158,6 +164,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="src/data/seed-data.js"></script>
+<script src="src/ui/i18n.js"></script>
 <script src="src/ui/animations.js"></script>
 <script src="src/ui/jarvis.js"></script>
 <script src="src/ui/hologram.js"></script>

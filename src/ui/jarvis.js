@@ -69,7 +69,7 @@ function openJarvisModal(idx) {
     `<span class="jarvis-badge category">${c}</span>`
   ).join('');
 
-  const authorLine = (paper.authors || []).map(a => (typeof a === 'string' ? a : a.name)).filter(Boolean).join(', ') || 'Unknown Authors';
+  const authorLine = (paper.authors || []).map(a => (typeof a === 'string' ? a : a.name)).filter(Boolean).join(', ') || t('unknownAuthors');
 
   panel.innerHTML = `
     <button class="jarvis-close" onclick="closeJarvisModal()">&times;</button>
@@ -104,12 +104,12 @@ function openJarvisModal(idx) {
 
     <div class="jarvis-analysis-grid">
       <div class="jarvis-analysis-panel analysis">
-        <div class="jarvis-panel-label">📊 Analysis // 解析・評価</div>
-        <div class="jarvis-panel-text">${analysis.analysis || 'データ解析中...'}</div>
+        <div class="jarvis-panel-label">${t('analysis')}</div>
+        <div class="jarvis-panel-text">${analysis.analysis || t('analyzing')}</div>
       </div>
       <div class="jarvis-analysis-panel prospects">
-        <div class="jarvis-panel-label">🚀 Prospects // 将来の発展性</div>
-        <div class="jarvis-panel-text">${analysis.prospects || '予測演算中...'}</div>
+        <div class="jarvis-panel-label">${t('prospects')}</div>
+        <div class="jarvis-panel-text">${analysis.prospects || t('forecasting')}</div>
       </div>
     </div>
 
@@ -142,7 +142,7 @@ function openJarvisModal(idx) {
         📅 ${paper.published || ''} | ${authorLine}
       </div>
       <a class="jarvis-open-btn" href="${paper.link || '#'}" target="_blank" rel="noopener">
-        OPEN PAPER →
+        ${t('openPaper')}
       </a>
     </div>
   `;

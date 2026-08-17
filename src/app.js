@@ -120,7 +120,7 @@ function normalizePaper(paper, countryKey, country, inst) {
     institution_ja: paper.institution_ja || INST_JA[paper.institution] || INST_JA[inst.name] || inst.name || paper.institution || '',
     countryCode: code,
     countryFlag: paper.countryFlag || country.flag || meta.flag,
-    countryName: paper.countryName || country.name_ja || meta.name_ja
+    countryName: (typeof t === 'function' && t('nav' + code) !== ('nav' + code)) ? t('nav' + code) : (paper.countryName || country.name_ja || meta.name_ja)
   });
 }
 
@@ -140,10 +140,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
   const dateEl = document.getElementById('current-date');
   const updateEl = document.getElementById('last-update');
-  if (dateEl) dateEl.textContent = now.toLocaleDateString('ja-JP', options);
+  if (dateEl) dateEl.textContent = now.toLocaleDateString(localeTag(), options);
   if (updateEl) {
     const stamp = currentData.last_updated ? new Date(currentData.last_updated) : now;
-    updateEl.textContent = `最終更新: ${stamp.toLocaleString('ja-JP')}`;
+    updateEl.textContent = `${t('lastUpdate')}: ${stamp.toLocaleString(localeTag())}`;
   }
 
   try {
@@ -161,11 +161,11 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
 
   window.addEventListener('online', () => {
-    showToast('🌐 オンラインに復帰しました。データを更新中...');
+    showToast(t('online'));
     fetchLivePapers();
   });
   window.addEventListener('offline', () => {
-    showToast('📴 オフラインモードに切り替わりました');
+    showToast(t('offline'));
   });
 
   function hideLoading() {
@@ -237,11 +237,18 @@ function filterPapers(papers) {
 
 function countryMetaFor(code, fallbackCountry) {
   const resolved = canonicalCountryCode(code);
-  return COUNTRY_META[resolved] || {
+  const base = COUNTRY_META[resolved] || {
     code: resolved,
     flag: (fallbackCountry && fallbackCountry.flag) || '',
     name_ja: (fallbackCountry && (fallbackCountry.name_ja || fallbackCountry.name)) || resolved,
     name_en: (fallbackCountry && (fallbackCountry.name_en || fallbackCountry.name)) || resolved
+  };
+  const labelKey = 'nav' + resolved;
+  return {
+    code: base.code,
+    flag: base.flag,
+    name_ja: t(labelKey) !== labelKey ? t(labelKey) : base.name_ja,
+    name_en: base.name_en
   };
 }
 
@@ -270,8 +277,8 @@ function renderAll() {
     mainContent.innerHTML = `
       <div class="no-data">
         <div class="icon">📭</div>
-        <div class="message">該当する論文がありません</div>
-        <div style="color:#666;font-size:0.8rem;">フィルターを変更してみてください</div>
+        <div class="message">${t('noPapers')}</div>
+        <div style="color:#666;font-size:0.8rem;">${t('changeFilter')}</div>
       </div>`;
     return;
   }
@@ -280,7 +287,7 @@ function renderAll() {
   const featured = filtered.slice(0, 2);
   html += `
     <div class="featured-section fade-in">
-      <div class="section-title">TOP STORIES // 注目の論文</div>
+      <div class="section-title">${t('topStories')}</div>
       <div class="featured-grid">
   `;
   featured.forEach(paper => { html += renderFeaturedCard(paper); });
@@ -305,7 +312,7 @@ function renderAll() {
               <div class="country-name">${meta.name_ja}</div>
               <div class="country-name-en">${meta.name_en}</div>
             </div>
-            <div class="country-paper-count">${countryPapers.length}<span> papers</span></div>
+            <div class="country-paper-count">${countryPapers.length}<span>${t('papersUnit')}</span></div>
           </div>
           <div class="papers-grid">
       `;
@@ -316,7 +323,7 @@ function renderAll() {
     const remaining = filtered.slice(2);
     if (remaining.length > 0) {
       html += `
-        <div class="section-title fade-in">LATEST PAPERS // 最新論文一覧</div>
+        <div class="section-title fade-in">${t('latestPapers')}</div>
         <div class="papers-grid fade-in">
       `;
       remaining.forEach(paper => { html += renderPaperCard(paper); });
@@ -363,11 +370,11 @@ function renderFeaturedCard(paper) {
       <div class="paper-title">${paper.title}</div>
       <div class="paper-summary">${paper.summary || ''}</div>
       <div class="analysis-box">
-        <div class="analysis-label">📊 解析・評価</div>
+        <div class="analysis-label">${t('analysis')}</div>
         <div class="analysis-text">${analysis.analysis || ''}</div>
       </div>
       <div class="prospects-box">
-        <div class="prospects-label">🚀 将来の発展性</div>
+        <div class="prospects-label">${t('prospects')}</div>
         <div class="prospects-text">${analysis.prospects || ''}</div>
       </div>
       <div class="meta">
@@ -397,11 +404,11 @@ function renderPaperCard(paper) {
       <div class="paper-title">${paper.title}</div>
       <div class="paper-summary">${paper.summary || ''}</div>
       <div class="analysis-box">
-        <div class="analysis-label">📊 解析</div>
+        <div class="analysis-label">${t('analysisShort')}</div>
         <div class="analysis-text">${analysis.analysis || ''}</div>
       </div>
       <div class="prospects-box">
-        <div class="prospects-label">🚀 発展性</div>
+        <div class="prospects-label">${t('prospectsShort')}</div>
         <div class="prospects-text">${analysis.prospects || ''}</div>
       </div>
       <div class="card-footer">
@@ -433,7 +440,7 @@ function renderTrending(papers) {
       <div class="trend-rank">${i + 1}</div>
       <div class="trend-info">
         <div class="trend-keyword">${kw.word}</div>
-        <div class="trend-count">${kw.count} papers mention this keyword</div>
+        <div class="trend-count">${kw.count} ${t('papersMention')}</div>
       </div>
     </div>
   `).join('');
@@ -496,7 +503,7 @@ function loadFromCache() {
           var lu = document.getElementById('last-update');
           if (lu) {
             var age = Math.round((Date.now() - cache.timestamp) / 60000);
-            lu.textContent = '最終更新: ' + age + '分前 (キャッシュ)';
+            lu.textContent = t('lastUpdate') + ': ' + age + t('lastUpdateCache');
           }
         } catch (e) { console.error('Cache restore render error:', e); }
       };
@@ -530,7 +537,7 @@ function findInstKey(countryKey, instHint) {
 }
 
 async function fetchLivePapers() {
-  showToast('📡 最新論文を取得中...');
+  showToast(t('fetching'));
   const btn = document.querySelector('.refresh-btn');
   if (btn) btn.classList.add('spinning');
 
@@ -540,9 +547,9 @@ async function fetchLivePapers() {
     if (cache && cache.data) {
       currentData = cache.data;
       renderAll();
-      showToast('📴 オフラインモード：キャッシュデータを表示中');
+      showToast(t('offlineCache'));
     } else {
-      showToast('📴 オフライン：データがありません。ネットワーク接続後に再試行してください');
+      showToast(t('offlineEmpty'));
     }
     return;
   }
@@ -599,14 +606,14 @@ async function fetchLivePapers() {
 
     if (btn) btn.classList.remove('spinning');
     const lu = document.getElementById('last-update');
-    if (lu) lu.textContent = `最終更新: ${new Date().toLocaleTimeString('ja-JP')}`;
+    if (lu) lu.textContent = `${t('lastUpdate')}: ${new Date().toLocaleTimeString(localeTag())}`;
     saveToCache();
 
     if (newPapers > 0) {
-      showToast(`✅ ${newPapers}件の新しい論文を取得しました`);
+      showToast(`✅ ${newPapers} ${t('fetched')}`);
       renderAll();
     } else {
-      showToast('ℹ️ 新しい論文はありませんでした');
+      showToast(t('noNew'));
     }
   } catch (e) {
     if (btn) btn.classList.remove('spinning');
@@ -614,9 +621,9 @@ async function fetchLivePapers() {
     if (cache && cache.data) {
       currentData = cache.data;
       renderAll();
-      showToast('⚠️ ネットワークエラー：キャッシュデータを使用中');
+      showToast(t('netErr'));
     } else {
-      showToast('⚠️ 取得に失敗しました。後で再試行します。');
+      showToast(t('fetchFail'));
     }
     console.error(e);
   }
@@ -692,19 +699,19 @@ function refreshData() {
 async function shareApp() {
   const shareData = {
     title: 'ResearchPon',
-    text: '研究を見ること自体が楽しい、未来的なResearch Terminal',
+    text: t('shareText'),
     url: window.location.href
   };
   if (navigator.share) {
     try {
       await navigator.share(shareData);
-      showToast('🔗 共有メニューを開きました');
+      showToast(t('shareOpened'));
     } catch (err) {
       console.log('Share error:', err);
     }
   } else {
     navigator.clipboard.writeText(window.location.href);
-    showToast('🔗 クリップボードにURLをコピーしました');
+    showToast(t('shareCopied'));
   }
 }
 

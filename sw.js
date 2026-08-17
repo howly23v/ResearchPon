@@ -1,5 +1,5 @@
 // Service Worker for GLOBAL RESEARCH TERMINAL
-const CACHE_NAME = 'researchpon-v1';
+const CACHE_NAME = 'researchpon-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const ASSETS = [
   './src/styles/hologram.css',
   './src/styles/jarvis.css',
   './src/data/seed-data.js',
+  './src/ui/i18n.js',
   './src/ui/animations.js',
   './src/ui/jarvis.js',
   './src/ui/hologram.js',
