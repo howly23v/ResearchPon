@@ -1,0 +1,321 @@
+/* ResearchPon — Hologram Enhancement engine (golden core 1). */
+/* ============================================================
+   HOLOGRAM ENHANCEMENT - 魔改造
+   ============================================================ */
+
+/* ---- GLOBAL SCANLINE OVERLAY ---- */
+.scanline-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9998;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 136, 0.015) 2px,
+    rgba(0, 255, 136, 0.015) 4px
+  );
+  animation: scanlineFlicker 0.1s infinite;
+}
+@keyframes scanlineFlicker {
+  0% { opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+/* ---- HOLOGRAPHIC SHIMMER ON CARDS ---- */
+.paper-card::after,
+.featured-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(0, 255, 136, 0.04) 35%,
+    rgba(255, 0, 128, 0.04) 45%,
+    rgba(0, 200, 255, 0.06) 55%,
+    rgba(255, 221, 0, 0.04) 65%,
+    transparent 80%
+  );
+  transition: left 0.8s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.paper-card:hover::after,
+.featured-card:hover::after {
+  left: 100%;
+}
+
+/* ---- 3D HOLOGRAPHIC CARD TILT ---- */
+.paper-card,
+.featured-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: all 0.3s ease, transform 0.15s ease;
+}
+.paper-card.holo-tilt,
+.featured-card.holo-tilt {
+  will-change: transform;
+}
+
+/* ---- HOLOGRAPHIC BORDER GLOW ---- */
+.paper-card:hover {
+  box-shadow:
+    0 8px 30px rgba(217, 35, 35, 0.15),
+    0 0 15px rgba(0, 255, 136, 0.1),
+    inset 0 0 15px rgba(0, 255, 136, 0.03);
+  border-color: rgba(0, 255, 136, 0.4) !important;
+}
+.featured-card:hover {
+  box-shadow:
+    0 10px 40px rgba(217, 35, 35, 0.2),
+    0 0 20px rgba(0, 255, 136, 0.15),
+    0 0 40px rgba(0, 200, 255, 0.05),
+    inset 0 0 20px rgba(0, 255, 136, 0.03);
+  border-color: rgba(0, 255, 136, 0.5) !important;
+}
+
+/* ---- GLITCH TEXT EFFECT ---- */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+.glitch-text::before {
+  color: #0ff;
+  z-index: -1;
+  animation: glitch1 3s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+  color: #f0f;
+  z-index: -2;
+  animation: glitch2 2s infinite linear alternate-reverse;
+}
+@keyframes glitch1 {
+  0%, 95% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  96% { clip-path: inset(20% 0 60% 0); transform: translate(-2px, 1px); }
+  97% { clip-path: inset(50% 0 20% 0); transform: translate(2px, -1px); }
+  98% { clip-path: inset(10% 0 70% 0); transform: translate(-1px, 2px); }
+  99% { clip-path: inset(40% 0 30% 0); transform: translate(1px, -2px); }
+  100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+}
+@keyframes glitch2 {
+  0%, 93% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  94% { clip-path: inset(60% 0 10% 0); transform: translate(2px, 1px); }
+  95% { clip-path: inset(30% 0 40% 0); transform: translate(-2px, -1px); }
+  96% { clip-path: inset(70% 0 5% 0); transform: translate(1px, 2px); }
+  97% { clip-path: inset(15% 0 50% 0); transform: translate(-1px, -2px); }
+  100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+}
+
+/* ---- CHROMATIC ABERRATION ON HEADER ---- */
+.logo-text h1 {
+  text-shadow:
+    -1px 0 rgba(255, 0, 128, 0.4),
+    1px 0 rgba(0, 255, 136, 0.4);
+  animation: chromatic 4s ease-in-out infinite;
+}
+@keyframes chromatic {
+  0%, 100% {
+    text-shadow:
+      -1px 0 rgba(255, 0, 128, 0.4),
+      1px 0 rgba(0, 255, 136, 0.4);
+  }
+  25% {
+    text-shadow:
+      -2px 0 rgba(255, 0, 128, 0.5),
+      2px 0 rgba(0, 255, 136, 0.5);
+  }
+  50% {
+    text-shadow:
+      -1px 0 rgba(0, 200, 255, 0.4),
+      1px 0 rgba(255, 0, 128, 0.4);
+  }
+  75% {
+    text-shadow:
+      -2px 0 rgba(0, 255, 136, 0.5),
+      2px 0 rgba(0, 200, 255, 0.5);
+  }
+}
+
+/* ---- NEON PULSE ON SECTION TITLES ---- */
+.section-title {
+  text-shadow:
+    0 0 5px rgba(217, 35, 35, 0.5),
+    0 0 10px rgba(217, 35, 35, 0.3),
+    0 0 20px rgba(217, 35, 35, 0.1);
+  animation: neonPulse 3s ease-in-out infinite;
+}
+@keyframes neonPulse {
+  0%, 100% {
+    text-shadow:
+      0 0 5px rgba(217, 35, 35, 0.5),
+      0 0 10px rgba(217, 35, 35, 0.3),
+      0 0 20px rgba(217, 35, 35, 0.1);
+  }
+  50% {
+    text-shadow:
+      0 0 10px rgba(217, 35, 35, 0.8),
+      0 0 20px rgba(217, 35, 35, 0.5),
+      0 0 40px rgba(217, 35, 35, 0.3),
+      0 0 60px rgba(217, 35, 35, 0.1);
+  }
+}
+
+/* ---- HOLOGRAPHIC DATA STREAM CANVAS ---- */
+#holo-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ---- PARTICLE SYSTEM CANVAS ---- */
+#particle-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* ---- HOLOGRAPHIC CORNER BRACKETS ---- */
+.paper-card .holo-corner,
+.featured-card .holo-corner {
+  position: absolute;
+  width: 20px; height: 20px;
+  border: 2px solid rgba(0, 255, 136, 0);
+  transition: border-color 0.3s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+.paper-card:hover .holo-corner,
+.featured-card:hover .holo-corner {
+  border-color: rgba(0, 255, 136, 0.6);
+}
+.holo-corner.tl { top: 5px; left: 5px; border-right: none; border-bottom: none; }
+.holo-corner.tr { top: 5px; right: 5px; border-left: none; border-bottom: none; }
+.holo-corner.bl { bottom: 5px; left: 5px; border-right: none; border-top: none; }
+.holo-corner.br { bottom: 5px; right: 5px; border-left: none; border-top: none; }
+
+/* ---- HOLOGRAPHIC STATUS INDICATOR ---- */
+.holo-status {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  font-family: 'Bebas Neue', 'LocalBebas', 'Impact', monospace;
+  font-size: 0.7rem;
+  color: rgba(0, 255, 136, 0.5);
+  letter-spacing: 0.15em;
+  z-index: 100;
+  text-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+  animation: holoStatusBlink 4s ease-in-out infinite;
+}
+@keyframes holoStatusBlink {
+  0%, 90%, 100% { opacity: 0.5; }
+  95% { opacity: 0; }
+}
+
+/* ---- CRT VIGNETTE ---- */
+.crt-vignette {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9997;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 60%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+}
+
+/* ---- FLOATING CATEGORY TAGS GLOW ---- */
+.category-filters .cat-btn.active {
+  box-shadow:
+    0 0 8px rgba(217, 35, 35, 0.5),
+    0 0 16px rgba(217, 35, 35, 0.2);
+}
+
+/* ---- TRENDING KEYWORD HOLOGRAPHIC BARS ---- */
+.trend-bar {
+  position: relative;
+  overflow: hidden;
+}
+.trend-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 136, 0.1),
+    transparent
+  );
+  animation: trendSweep 3s ease-in-out infinite;
+}
+@keyframes trendSweep {
+  0% { left: -50%; }
+  100% { left: 150%; }
+}
+
+/* ---- HEADER HOLOGRAPHIC LINE ---- */
+header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 136, 0.6),
+    rgba(0, 200, 255, 0.6),
+    rgba(255, 0, 128, 0.6),
+    transparent
+  );
+  animation: headerLine 4s linear infinite;
+  background-size: 200% 100%;
+}
+@keyframes headerLine {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ---- TICKER HOLOGRAPHIC ENHANCEMENT ---- */
+.ticker-bar {
+  position: relative;
+  overflow: hidden;
+}
+.ticker-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -30%;
+  width: 30%; height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  animation: tickerShine 5s linear infinite;
+}
+@keyframes tickerShine {
+  0% { left: -30%; }
+  100% { left: 130%; }
+}
+

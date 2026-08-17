@@ -1,0 +1,476 @@
+/* ResearchPon — JARVIS / Volumetric Modal (golden core 2). */
+/* ============================================================
+   JARVIS HOLOGRAPHIC MODAL - Iron Man Style
+   ============================================================ */
+
+/* ---- MODAL BACKDROP ---- */
+#jarvis-modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 20000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+#jarvis-modal.active {
+  display: flex;
+  opacity: 1;
+}
+#jarvis-modal .modal-backdrop {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+/* ---- HOLOGRAPHIC RING ANIMATION (BEHIND MODAL) ---- */
+#jarvis-modal .holo-ring-container {
+  position: absolute;
+  width: 700px; height: 700px;
+  pointer-events: none;
+}
+#jarvis-modal .holo-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 200, 255, 0.15);
+  transform: translate(-50%, -50%);
+}
+#jarvis-modal .holo-ring:nth-child(1) {
+  width: 500px; height: 500px;
+  animation: jarvisRingSpin 20s linear infinite;
+  border-style: dashed;
+  border-color: rgba(0, 200, 255, 0.12);
+}
+#jarvis-modal .holo-ring:nth-child(2) {
+  width: 580px; height: 580px;
+  animation: jarvisRingSpin 30s linear infinite reverse;
+  border-color: rgba(0, 255, 136, 0.1);
+}
+#jarvis-modal .holo-ring:nth-child(3) {
+  width: 650px; height: 650px;
+  animation: jarvisRingSpin 25s linear infinite;
+  border-style: dotted;
+  border-color: rgba(255, 0, 128, 0.08);
+}
+@keyframes jarvisRingSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ---- MODAL PANEL ---- */
+#jarvis-modal .modal-panel {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 200, 255, 0.3) transparent;
+  background: linear-gradient(135deg, rgba(10, 15, 30, 0.95), rgba(5, 10, 25, 0.98));
+  border: 1px solid rgba(0, 200, 255, 0.25);
+  padding: 0;
+  animation: modalSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 0 40px rgba(0, 200, 255, 0.1),
+    0 0 80px rgba(0, 200, 255, 0.05),
+    inset 0 0 60px rgba(0, 200, 255, 0.02);
+}
+@keyframes modalSlideIn {
+  from { transform: scale(0.8) translateY(30px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* ---- MODAL HEADER ---- */
+.jarvis-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 25px;
+  padding: 30px 30px 20px;
+  border-bottom: 1px solid rgba(0, 200, 255, 0.15);
+  position: relative;
+}
+.jarvis-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0;
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 200, 255, 0.5), transparent);
+}
+
+/* ---- IMPACT SCORE RING (SVG) ---- */
+.impact-ring-container {
+  flex-shrink: 0;
+  width: 110px;
+  height: 110px;
+  position: relative;
+}
+.impact-ring-container svg {
+  width: 110px; height: 110px;
+  transform: rotate(-90deg);
+}
+.impact-ring-bg {
+  fill: none;
+  stroke: rgba(0, 200, 255, 0.1);
+  stroke-width: 4;
+}
+.impact-ring-fill {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0, 283;
+  transition: stroke-dasharray 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.impact-ring-fill.high { stroke: #00ff88; }
+.impact-ring-fill.medium { stroke: #00c8ff; }
+.impact-ring-fill.low { stroke: #ffdd00; }
+.impact-score-text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Bebas Neue', 'LocalBebas', 'Impact', 'Arial Black', sans-serif;
+  font-size: 2rem;
+  color: #00c8ff;
+  text-shadow: 0 0 10px rgba(0, 200, 255, 0.5);
+}
+.impact-score-label {
+  position: absolute;
+  bottom: 8px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.55rem;
+  color: rgba(0, 200, 255, 0.6);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---- MODAL TITLE AREA ---- */
+.jarvis-title-area {
+  flex: 1;
+  min-width: 0;
+}
+.jarvis-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.jarvis-badge {
+  padding: 3px 10px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+.jarvis-badge.country {
+  background: rgba(0, 200, 255, 0.15);
+  color: #00c8ff;
+  border: 1px solid rgba(0, 200, 255, 0.3);
+}
+.jarvis-badge.category {
+  background: rgba(0, 255, 136, 0.1);
+  color: #00ff88;
+  border: 1px solid rgba(0, 255, 136, 0.25);
+}
+.jarvis-badge.source {
+  background: rgba(255, 221, 0, 0.1);
+  color: #ffdd00;
+  border: 1px solid rgba(255, 221, 0, 0.25);
+}
+.jarvis-institution {
+  font-size: 0.8rem;
+  color: rgba(0, 200, 255, 0.7);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.jarvis-paper-title {
+  font-family: 'Oswald', 'LocalOswald', 'Arial Black', 'Helvetica Neue', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #f5f5f5;
+  text-shadow: 0 0 20px rgba(0, 200, 255, 0.1);
+}
+
+/* ---- CLOSE BUTTON ---- */
+.jarvis-close {
+  position: absolute;
+  top: 15px; right: 15px;
+  width: 40px; height: 40px;
+  background: rgba(255, 50, 50, 0.1);
+  border: 1px solid rgba(255, 50, 50, 0.3);
+  color: #ff5050;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+.jarvis-close:hover {
+  background: rgba(255, 50, 50, 0.3);
+  box-shadow: 0 0 15px rgba(255, 50, 50, 0.3);
+}
+
+/* ---- KEY INSIGHT BOX ---- */
+.jarvis-key-insight {
+  margin: 0 30px;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(0, 200, 255, 0.06), rgba(0, 255, 136, 0.04));
+  border: 1px solid rgba(0, 200, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+.jarvis-key-insight::before {
+  content: 'KEY INSIGHT';
+  position: absolute;
+  top: 0; left: 0;
+  padding: 2px 12px;
+  background: rgba(0, 200, 255, 0.2);
+  color: #00c8ff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.jarvis-key-insight .insight-text {
+  margin-top: 15px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #e0e8f0;
+}
+.jarvis-key-insight .insight-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: #00c8ff;
+  margin-left: 2px;
+  animation: cursorBlink 0.8s ease-in-out infinite;
+  vertical-align: text-bottom;
+}
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ---- ANALYSIS GRID ---- */
+.jarvis-analysis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 20px 30px;
+}
+.jarvis-analysis-panel {
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.jarvis-analysis-panel.analysis {
+  background: linear-gradient(135deg, rgba(217, 35, 35, 0.08), rgba(217, 35, 35, 0.03));
+  border: 1px solid rgba(217, 35, 35, 0.2);
+  border-left: 3px solid var(--p5-red);
+}
+.jarvis-analysis-panel.prospects {
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.06), rgba(0, 255, 136, 0.02));
+  border: 1px solid rgba(0, 255, 136, 0.15);
+  border-left: 3px solid #00ff88;
+}
+.jarvis-panel-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.jarvis-analysis-panel.analysis .jarvis-panel-label { color: var(--p5-red); }
+.jarvis-analysis-panel.prospects .jarvis-panel-label { color: #00ff88; }
+.jarvis-panel-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #c0c8d0;
+}
+
+/* ---- DATA BARS (Impact / Novelty / Applicability) ---- */
+.jarvis-data-bars {
+  display: flex;
+  gap: 20px;
+  margin: 15px 30px;
+  padding: 18px;
+  background: rgba(0, 10, 20, 0.5);
+  border: 1px solid rgba(0, 200, 255, 0.1);
+}
+.jarvis-bar-item {
+  flex: 1;
+}
+.jarvis-bar-label {
+  font-size: 0.6rem;
+  color: rgba(0, 200, 255, 0.6);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.jarvis-bar-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 200, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+.jarvis-bar-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+.jarvis-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0;
+  width: 20px; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
+}
+.jarvis-bar-fill.impact { background: linear-gradient(90deg, #d92323, #ff6b6b); }
+.jarvis-bar-fill.novelty { background: linear-gradient(90deg, #00c8ff, #00ff88); }
+.jarvis-bar-fill.applicability { background: linear-gradient(90deg, #ffdd00, #ff8800); }
+.jarvis-bar-value {
+  font-family: 'Bebas Neue', 'LocalBebas', 'Impact', 'Arial Black', sans-serif;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 4px;
+}
+
+/* ---- MODAL FOOTER ---- */
+.jarvis-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 30px 20px;
+  border-top: 1px solid rgba(0, 200, 255, 0.1);
+}
+.jarvis-meta-info {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+.jarvis-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 25px;
+  background: linear-gradient(135deg, rgba(0, 200, 255, 0.15), rgba(0, 200, 255, 0.08));
+  border: 1px solid rgba(0, 200, 255, 0.4);
+  color: #00c8ff;
+  font-family: 'Oswald', 'LocalOswald', 'Arial Black', 'Helvetica Neue', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+}
+.jarvis-open-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 200, 255, 0.3), rgba(0, 200, 255, 0.15));
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.2);
+  color: #fff;
+}
+
+/* ============================================================
+   CARD VISUAL ENHANCEMENTS - Impact Ring & Category Icons
+   ============================================================ */
+
+/* ---- MINI IMPACT RING ON CARDS ---- */
+.card-impact-ring {
+  width: 40px; height: 40px;
+  position: relative;
+  flex-shrink: 0;
+}
+.card-impact-ring svg {
+  width: 40px; height: 40px;
+  transform: rotate(-90deg);
+}
+.card-impact-ring .ring-bg {
+  fill: none;
+  stroke: rgba(0, 200, 255, 0.1);
+  stroke-width: 3;
+}
+.card-impact-ring .ring-fill {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1s ease;
+}
+.card-impact-ring .ring-fill.high { stroke: #00ff88; }
+.card-impact-ring .ring-fill.medium { stroke: #00c8ff; }
+.card-impact-ring .ring-fill.low { stroke: #ffdd00; }
+.card-impact-ring .ring-score {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Bebas Neue', 'LocalBebas', 'Impact', 'Arial Black', sans-serif;
+  font-size: 0.75rem;
+  color: #00c8ff;
+}
+
+/* ---- CATEGORY ICON MAPPING ---- */
+.cat-icon {
+  font-size: 1.3rem;
+  filter: drop-shadow(0 0 4px rgba(0, 200, 255, 0.3));
+}
+
+/* ---- ENHANCED CARD HEADER ---- */
+.paper-card .card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---- FEATURED CARD IMPACT SECTION ---- */
+.featured-impact-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+/* ============================================================
+   JARVIS HEADER HUD
+   ============================================================ */
+
+.header-hud {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px; height: 80px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+.header-hud svg {
+  width: 80px; height: 80px;
+  animation: hudSpin 15s linear infinite;
+}
+@keyframes hudSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---- RESPONSIVE HOLOGRAM REDUCTION ---- */
+@media (max-width: 768px) {
+  #holo-canvas,
+  #particle-canvas { opacity: 0.2; }
+  .scanline-overlay { display: none; }
+  .crt-vignette { display: none; }
+  .holo-status { display: none; }
+  .jarvis-analysis-grid { grid-template-columns: 1fr; }
+  .jarvis-data-bars { flex-direction: column; }
+  #jarvis-modal .modal-panel { width: 95%; max-height: 95vh; }
+  #jarvis-modal .holo-ring-container { display: none; }
+  .jarvis-header { flex-direction: column; align-items: center; text-align: center; }
+  .header-hud { display: none; }
+}

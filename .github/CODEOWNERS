@@ -1,0 +1,5 @@
+# UI engine is frozen relative to data updates.
+* @howly23v
+
+# Automated research refreshers should only open PRs against this file.
+src/data/seed-data.js

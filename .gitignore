@@ -1,0 +1,4 @@
+scripts/_extract/
+.DS_Store
+Thumbs.db
+*.log

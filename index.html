@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#d92323">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ResearchPon">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Oswald:wght@400;600;700&family=Bebas+Neue&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="src/styles/main.css">
+<link rel="stylesheet" href="src/styles/hologram.css">
+<link rel="stylesheet" href="src/styles/jarvis.css">
+<title>ResearchPon // GLOBAL RESEARCH TERMINAL</title>
+</head>
+<body>
+
+<!-- HOLOGRAM SYSTEM LAYERS -->
+<canvas id="holo-canvas"></canvas>
+<canvas id="particle-canvas"></canvas>
+<div class="scanline-overlay"></div>
+<div class="crt-vignette"></div>
+<div class="holo-status" id="holo-status">SYS://HOLOGRAM_ACTIVE // FRAME: 0</div>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loading-text">LOADING</div>
+  <div class="loading-bar"></div>
+</div>
+<script>setTimeout(function(){var l=document.getElementById('loading-screen');if(l)l.classList.add('hidden')},4000)</script>
+
+<!-- TICKER BAR -->
+<div class="ticker-bar">
+  <div class="ticker-content" id="ticker-content">⚡ GLOBAL RESEARCH UPDATE ⚡ TAKE YOUR TIME. ⚡</div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div class="logo">
+      <div class="logo-icon">RP</div>
+      <div class="logo-text">
+        <h1>GLOBAL RESEARCH TERMINAL</h1>
+        <div class="subtitle">世界最新研究ニュース // Daily Academic Intelligence</div>
+      </div>
+    </div>
+    <div class="header-hud">
+      <svg viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="35" fill="none" stroke="rgba(0,200,255,0.2)" stroke-width="0.5" stroke-dasharray="4,4"/>
+        <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(0,255,136,0.15)" stroke-width="0.5" stroke-dasharray="2,6"/>
+        <path d="M40 8 L43 15 L40 12 L37 15 Z" fill="rgba(0,200,255,0.3)"/>
+        <path d="M72 40 L65 43 L68 40 L65 37 Z" fill="rgba(0,200,255,0.3)"/>
+        <path d="M40 72 L37 65 L40 68 L43 65 Z" fill="rgba(0,200,255,0.3)"/>
+        <path d="M8 40 L15 37 L12 40 L15 43 Z" fill="rgba(0,200,255,0.3)"/>
+      </svg>
+    </div>
+    <div class="header-info">
+      <div class="date" id="current-date"></div>
+      <div class="update-status">
+        <div class="pulse-dot"></div>
+        <span id="last-update">最終更新: 読み込み中...</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab nav-tab-all active" data-country="all" onclick="filterCountry('all')">
+      <span class="flag">🌐</span>ALL
+    </button>
+    <button class="nav-tab" data-country="US" onclick="filterCountry('US')">
+      <span class="flag">🇺🇸</span>アメリカ
+    </button>
+    <button class="nav-tab" data-country="CN" onclick="filterCountry('CN')">
+      <span class="flag">🇨🇳</span>中国
+    </button>
+    <button class="nav-tab" data-country="JP" onclick="filterCountry('JP')">
+      <span class="flag">🇯🇵</span>日本
+    </button>
+    <button class="nav-tab" data-country="KR" onclick="filterCountry('KR')">
+      <span class="flag">🇰🇷</span>韓国
+    </button>
+    <button class="nav-tab" data-country="RU" onclick="filterCountry('RU')">
+      <span class="flag">🇷🇺</span>ロシア
+    </button>
+  </div>
+
+  <div class="category-filter">
+    <button class="cat-btn active" onclick="filterCategory('all')">ALL</button>
+    <button class="cat-btn" onclick="filterCategory('ai')">🤖 AI・ML</button>
+    <button class="cat-btn" onclick="filterCategory('nlp')">💬 NLP</button>
+    <button class="cat-btn" onclick="filterCategory('cv')">👁 Vision</button>
+    <button class="cat-btn" onclick="filterCategory('physics')">⚛️ 物理</button>
+    <button class="cat-btn" onclick="filterCategory('bio')">🧬 生命科学</button>
+    <button class="cat-btn" onclick="filterCategory('quantum')">🔮 量子</button>
+    <button class="cat-btn" onclick="filterCategory('materials')">🔬 材料科学</button>
+    <button class="cat-btn" onclick="filterCategory('energy')">⚡ エネルギー</button>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-number" id="total-papers">0</div>
+    <div class="stat-label">総論文数<br>Total Papers</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number" id="total-countries">5</div>
+    <div class="stat-label">対象国<br>Countries</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number" id="total-institutions">25</div>
+    <div class="stat-label">研究機関<br>Institutions</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number" id="today-new">0</div>
+    <div class="stat-label">本日更新<br>New Today</div>
+  </div>
+</div>
+
+<div class="main-content" id="main-content"></div>
+
+<div class="main-content">
+  <div class="sidebar-trends">
+    <div class="section-title">TRENDING KEYWORDS // トレンドキーワード</div>
+    <div id="trending-keywords"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand">RESEARCHPON</div>
+  <div class="footer-text">
+    世界5カ国25研究機関の最新論文を毎日配信<br>
+    Persona 5 × Holographic HUD × JARVIS<br>
+    © 2026 ResearchPon // TAKE YOUR TIME.
+  </div>
+</footer>
+
+<button class="refresh-btn" onclick="refreshData()" title="データを更新">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+</button>
+
+<button class="share-btn" onclick="shareApp()" title="アプリを共有">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+</button>
+
+<div id="jarvis-modal">
+  <div class="modal-backdrop" onclick="closeJarvisModal()"></div>
+  <div class="holo-ring-container">
+    <div class="holo-ring"></div>
+    <div class="holo-ring"></div>
+    <div class="holo-ring"></div>
+  </div>
+  <div class="modal-panel" id="jarvis-panel"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="src/data/seed-data.js"></script>
+<script src="src/ui/animations.js"></script>
+<script src="src/ui/jarvis.js"></script>
+<script src="src/ui/hologram.js"></script>
+<script src="src/ui/particles.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
