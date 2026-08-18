@@ -1,6 +1,6 @@
 /* ResearchPon research data ONLY.
  * Jules / automated updaters: edit this file and nothing else.
- * Schema: ../DATA_CONTRACT.md  (also copied as DATA_CONTRACT.md at repo root)
+ * Schema: DATA_CONTRACT.md at repo root.
  */
 const SEED_DATA = {
   last_updated: "2026-06-23T14:30:00Z",
